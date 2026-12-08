@@ -136,7 +136,7 @@ p { margin: 0; }
 .typing em { margin-left: 6px; }
 
 /* ---------- Composer ---------- */
-.composer-wrap { padding: 8px 32px 18px; display: flex; flex-direction: column; gap: 8px; position: relative; max-width: 900px; width: 100%; margin: 0 auto; }
+.composer-wrap { padding: 8px 20px 18px; display: flex; flex-direction: column; gap: 8px; position: relative; max-width: 960px; width: 100%; margin: 0 auto; }
 .tag-drawer { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow-lg); animation: rise .2s ease-out; }
 .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 2px; }
 .drawer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 260px; overflow-y: auto; }
@@ -349,8 +349,8 @@ kbd { font-size: 10.5px; border: 1px solid var(--border-strong); border-radius: 
 .tab { padding: 6px 10px; }
 .tab.active { padding: 5px 9px; }
 .tabs { margin-left: auto; }
-.tagbar { gap: 6px; flex-wrap: wrap; overflow-x: visible; }
-.chip, .chip-info { padding: 3px 9px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
+.tagbar { gap: 4px; flex-wrap: wrap; overflow-x: visible; }
+.chip, .chip-info { padding: 3px 7px; font-size: 11.5px; letter-spacing: -0.01em; white-space: nowrap; flex-shrink: 0; }
 .share-row { flex-wrap: nowrap; }
 .share-input { min-width: 160px; }
 .share-summary { flex-shrink: 0; }
