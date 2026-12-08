@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { INITIAL_FEED, getMentorReply, DEMO_PROMPT, TAGS } from './data';
+import { INITIAL_FEED, getMentorReply, DEMO_PROMPT, TAGS, TOPIC_LESSONS, stripTag, detectTopic } from './data';
 import { makeT, cyrToLat } from './script';
 import MentorView from './MentorView.jsx';
 import FeedView from './FeedView.jsx';
@@ -125,13 +125,23 @@ export default function App() {
   /* ---------- Feed actions ---------- */
   const shareToFeed = (note) => {
     const s = lastSession || { subject: 'Matematika', grade: '7. razred', topic: 'Pitagorina teorema', tag: '@vodi-me', questions: 2, sources: 1, prompt: DEMO_PROMPT };
+    const asked = messages.filter((m) => m.role === 'user').map((m) => stripTag(m.text)).filter(Boolean);
+    const sessionQuestions = asked.length ? asked : [
+      'Šta je Pitagorina teorema?',
+      'Kako da nađem nepoznatu hipotenuzu u pravouglom trouglu?',
+    ];
+    const usedTags = [...new Set(messages.filter((m) => m.role === 'mentor' && m.tag).map((m) => m.tag))];
+    const topicKey = detectTopic(s.prompt || s.topic);
     const card = {
       id: uid(), grade: s.grade, subject: s.subject, time: 'Upravo sada', author: 'Učenik (ti)',
       title: s.topic === 'Pitagorina teorema' ? 'Pitagorina teorema – vođeno do hipotenuze' : s.topic,
-      tags: [s.tag],
+      tags: usedTags.length ? usedTags : [s.tag],
       summary: note?.trim() || 'Mentor me je kroz dva potpitanja doveo do formule c² = a² + b² i računanja hipotenuze, uz citat iz udžbenika.',
-      questions: s.questions, sources: Math.max(1, s.sources), sourceLabel: 'Zavod za udžbenike',
+      questions: sessionQuestions.length, sources: Math.max(1, s.sources), sourceLabel: 'Zavod za udžbenike',
       prompt: s.prompt,
+      sessionQuestions,
+      lessons: TOPIC_LESSONS[topicKey] || [s.topic],
+      focus: sessionQuestions[sessionQuestions.length - 1],
     };
     setFeed((f) => [card, ...f]);
     setNewCardId(card.id);

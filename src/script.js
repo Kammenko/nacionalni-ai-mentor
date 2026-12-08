@@ -54,6 +54,7 @@ export function latToCyr(text) {
     .replace(/\bfeed\b/g, () => hold('фид'))
     // Brands, acronyms, and programming keywords kept in Latin
     .replace(/\b(AI|PoC|PDF|Klett|T75|Tab|for|while|range|print|cm)\b/g, (m) => hold(m))
+    .replace(/\[n\]/g, (m) => hold(m))
     // SI unit meters after a number (e.g. "3 m", "4 m", "5 m")
     .replace(/\b(\d+)\s+m\b/g, (m) => hold(m))
     // Math equations & formulas in prose (e.g. c² = a² + b², P = 2B + M, V = B · H, 3x + 5 = 20, a = 6)

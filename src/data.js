@@ -229,13 +229,27 @@ export const INITIAL_FEED = [
     summary: 'Prošli smo uvođenje teoreme kroz pravougli trougao, računanje nepoznate katete i proveru kroz praktičan primer.',
     questions: 3, sources: 3, sourceLabel: 'Zavod za udžbenike',
     prompt: '@vodi-me Kako da nađem nepoznatu hipotenuzu u pravouglom trouglu?',
+    sessionQuestions: [
+      'Šta je Pitagorina teorema i za koji trougao važi?',
+      'Kako da nađem nepoznatu hipotenuzu u pravouglom trouglu?',
+      'Kako se Pitagorina teorema primenjuje na zadatak sa merdevinama?',
+    ],
+    lessons: ['Pravougli trougao (katete i hipotenuza)', 'Pitagorina teorema (c² = a² + b²)', 'Računanje nepoznate stranice', 'Primena u zadacima iz svakodnevnog života'],
+    focus: 'Kako da prepoznam šta je hipotenuza, a šta kateta i kako da izračunam nepoznatu stranicu.',
   },
   {
     id: 'f2', grade: '7. razred', subject: 'Matematika', time: 'Juče', author: 'Učenica',
-    title: 'Rešavanje linearnih jednačina', tags: ['@korak-po-korak', '@primer'],
+    title: 'Rešavanje linearnih jednačina', tags: ['@detaljno', '@korak-po-korak', '@primer'],
     summary: 'Detaljno objašnjen postupak sa prebacivanjem članova i ekvivalentnim transformacijama na konkretnim zadacima.',
-    questions: 4, sources: 2, sourceLabel: 'Zbirka zadataka',
+    questions: 3, sources: 4, sourceLabel: 'Zbirka zadataka',
     prompt: '@korak-po-korak Kako se rešava linearna jednačina?',
+    sessionQuestions: [
+      'Šta je linearna jednačina?',
+      'Kako se rešava jednačina?',
+      'Kako da postavim jednačinu iz tekstualnog zadatka?',
+    ],
+    lessons: ['Linearna jednačina sa jednom nepoznatom', 'Ekvivalentne transformacije jednačina', 'Postupak rešavanja linearne jednačine', 'Tekstualni zadaci i jednačine'],
+    focus: 'Kako da postavim jednačinu iz tekstualnog zadatka.',
   },
   {
     id: 'f3', grade: '7. razred', subject: 'Informatika', time: 'Juče', author: 'Učenik',
@@ -243,6 +257,13 @@ export const INITIAL_FEED = [
     summary: 'Kako funkcionišu petlje for i while sa primerima brojanja i uslova.',
     questions: 3, sources: 1, sourceLabel: 'Informatika (7. razred)',
     prompt: '@detaljno Kako funkcionišu petlje for i while u algoritmima?',
+    sessionQuestions: [
+      'Šta je petlja u algoritmima i kada se koristi?',
+      'Koja je razlika između petlji for i while?',
+      'Kako da napišem petlju koja broji od 1 do 10?',
+    ],
+    lessons: ['Pojam algoritma i ponavljanja', 'Petlja for (poznat broj ponavljanja)', 'Petlja while (ponavljanje dok važi uslov)', 'Primeri brojanja i provere uslova'],
+    focus: 'Kada treba da izaberem for, a kada while petlju u zadatku.',
   },
   {
     id: 'f4', grade: '7. razred', subject: 'Matematika', time: '18. nov', author: 'Učenica',
@@ -250,8 +271,66 @@ export const INITIAL_FEED = [
     summary: 'Formule za bazu i omotač, računanje površine trostrane prizme kroz korake.',
     questions: 3, sources: 2, sourceLabel: 'Udžbenik + Zbirka',
     prompt: '@korak-po-korak Kako se računa zapremina i površina prizme?',
+    sessionQuestions: [
+      'Od kojih delova se sastoji prizma?',
+      'Kako se računa površina osnove i omotača trostrane prizme?',
+      'Kako da povežem formule za površinu i zapreminu prizme u zadatku?',
+    ],
+    lessons: ['Elementi prizme (osnova, omotač, visina)', 'Površina prizme (P = 2B + M)', 'Zapremina prizme (V = B · H)', 'Zadaci sa trostranom prizmom'],
+    focus: 'Kako da izračunam površinu osnove i omotača trostrane prizme korak po korak.',
   },
 ];
+
+export const TOPIC_LESSONS = {
+  pitagora: ['Pravougli trougao (katete i hipotenuza)', 'Pitagorina teorema (c² = a² + b²)', 'Računanje nepoznate hipotenuze i katete', 'Primena u zadacima'],
+  linearne: ['Linearna jednačina sa jednom nepoznatom', 'Ekvivalentne transformacije jednačina', 'Postupak rešavanja linearne jednačine', 'Provera rešenja'],
+  prizma: ['Elementi prizme', 'Površina prizme (P = 2B + M)', 'Zapremina prizme (V = B · H)'],
+  petlje: ['Pojam algoritma i ponavljanja', 'Petlja for', 'Petlja while'],
+  opste: ['Osnovni pojmovi iz gradiva', 'Primena pravila na primerima'],
+};
+
+export function buildStructuredPrompt(card) {
+  const qs = (card.sessionQuestions && card.sessionQuestions.length)
+    ? card.sessionQuestions
+    : [stripTag(card.prompt) || card.title];
+  const lessons = (card.lessons && card.lessons.length) ? card.lessons : [card.title];
+  const gradeGen = card.grade.replace(/razred$/i, 'razreda');
+  const qLines = qs.map((q, i) => `${i + 1}) ${q}`).join('\n');
+  const focus = card.focus || qs[qs.length - 1];
+
+  return [
+    {
+      key: 'kontekst',
+      title: 'KONTEKST',
+      hint: 'Ko pita i šta je već obrađeno – daje mentoru razred, predmet i tok učenja.',
+      body: `Učenik sam ${gradeGen}, predmet: ${card.subject}. U sesiji učenja postavljao/la sam ova pitanja:\n${qLines}\nObrađene lekcije: ${lessons.join(' → ')}.`,
+    },
+    {
+      key: 'zadatak',
+      title: 'ZADATAK',
+      hint: 'Šta tačno tražiš – jasan, jedan cilj.',
+      body: `Napravi jedan objedinjen pregled koji povezuje ove lekcije, redom od osnovnih pojmova ka složenijim. Posebno razjasni: ${focus} Na kraju postavi jedno pitanje za proveru razumevanja.`,
+    },
+    {
+      key: 'format',
+      title: 'FORMAT',
+      hint: 'Kako želiš odgovor – @tagovi biraju stil (ukratko, korak-po-korak, primer...).',
+      body: card.tags.join(' '),
+    },
+    {
+      key: 'ogranicenja',
+      title: 'OGRANIČENJA',
+      hint: 'Pravila igre – držanje gradiva, citiranje izvora, bez gotovih rešenja.',
+      body: `Koristi samo gradivo za ${card.grade} (${card.subject}) i uz svaku tvrdnju navedi izvor [n]. Ne daj odmah gotovo rešenje – vodi me kroz razumevanje.`,
+    },
+  ];
+}
+
+export function formatFullPromptText(card) {
+  return buildStructuredPrompt(card)
+    .map((sec) => `${sec.title}\n${sec.body}`)
+    .join('\n\n');
+}
 
 export const SAVED = [
   { title: 'Pitagorina teorema', tag: '@primer', prompt: '@primer Šta je Pitagorina teorema?' },
