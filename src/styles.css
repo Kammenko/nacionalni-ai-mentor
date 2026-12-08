@@ -349,8 +349,8 @@ kbd { font-size: 10.5px; border: 1px solid var(--border-strong); border-radius: 
 .tab { padding: 6px 10px; }
 .tab.active { padding: 5px 9px; }
 .tabs { margin-left: auto; }
-.tagbar { gap: 5px; flex-wrap: nowrap; overflow-x: auto; }
-.chip, .chip-info { padding: 3px 8px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
+.tagbar { gap: 6px; flex-wrap: wrap; overflow-x: visible; }
+.chip, .chip-info { padding: 3px 9px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
 .share-row { flex-wrap: nowrap; }
 .share-input { min-width: 160px; }
 .share-summary { flex-shrink: 0; }

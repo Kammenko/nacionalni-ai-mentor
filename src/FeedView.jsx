@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { cyrToLat } from './script';
 
 const FILTERS = ['Svi predmeti', 'Matematika', 'Informatika', 'Fizika', 'Hemija'];
@@ -9,22 +9,15 @@ const TAG_COLOR = {
 };
 
 export default function FeedView({ ctx }) {
-  const { t, feed, lastSession, shareToFeed, runSession, setModalCard, copyText, newCardId, shareFocus } = ctx;
+  const { t, feed, runSession, setModalCard, copyText, newCardId } = ctx;
   const [filter, setFilter] = useState('Svi predmeti');
   const [q, setQ] = useState('');
-  const [note, setNote] = useState('');
-  const [shared, setShared] = useState(false);
 
-  useEffect(() => { if (!shared) return; const tm = setTimeout(() => setShared(false), 3500); return () => clearTimeout(tm); }, [shared]);
-
-  const s = lastSession || { subject: 'Matematika', grade: '7. razred', topic: 'Pitagorina teorema', tag: '@vodi-me', questions: 2 };
   const query = cyrToLat(q.trim()).toLowerCase();
   const list = feed.filter((c) =>
     (filter === 'Svi predmeti' || c.subject === filter) &&
     (!query || cyrToLat([c.title, c.summary, c.subject, ...c.tags].join(' ')).toLowerCase().includes(query))
   );
-
-  const doShare = () => { shareToFeed(note); setNote(''); setShared(true); setFilter('Svi predmeti'); setQ(''); };
 
   return (
     <div className="feed-page">
@@ -33,31 +26,6 @@ export default function FeedView({ ctx }) {
         <p className="page-sub">
           {t('Pregledaj i isprobaj sesije koje su podelili tvoji vršnjaci. Klikni')} <strong>{t('Pokreni sesiju')}</strong> {t('da pokreneš isti način učenja nad gradivom.')}
         </p>
-
-        <div className={`share-bar ${shareFocus ? 'pulse' : ''}`}>
-          <div className="share-title">{t('Podeli svoju sesiju učenja')}</div>
-          <div className="share-row">
-            <div className="share-summary">
-              <div className="share-ic">✎</div>
-              <div>
-                <div className="share-h">{t('Poslednja sesija')}</div>
-                <div className="share-meta">{t(`${s.subject} · ${s.grade} · ${s.topic}`)} · <span className="tag-inline sm">{t(s.tag)}</span></div>
-              </div>
-            </div>
-            <input
-              className="share-input"
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && doShare()}
-              placeholder={t('Dodaj kratku belešku (npr. Kako sam uvežbao Pitagorinu teoremu...)')}
-            />
-            <span className="safe-badge">🛡️ {t('Lokalno u školi · Anonimno za vršnjake')}</span>
-            <button className={`btn-primary ${shared ? 'done' : ''}`} onClick={doShare}>
-              {shared ? t('✓ Podeljeno') : t('Podeli sa drugima ↗')}
-            </button>
-          </div>
-          {shared && <div className="share-confirm">{t('✓ Sesija je dodata u Zajedničke objave. Vršnjaci je vide anonimno, a podaci ostaju na školskom serveru.')}</div>}
-        </div>
 
         <div className="filter-row">
           <div className="pills">

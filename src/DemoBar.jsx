@@ -9,7 +9,7 @@ const STEPS = [
   },
   {
     n: 3, short: 'Zajedničke objave', title: 'Korak 3 — Zajedničke objave',
-    cue: 'Podeli sesiju dugmetom „Podeli sa drugima" ili klikni „Pokreni sesiju" na kartici vršnjaka da pokreneš isti način učenja.',
+    cue: 'Pregledaj podeljene sesije vršnjaka ili klikni „Pokreni sesiju" da pokreneš isti način učenja (svoju sesiju možeš podeliti direktno iz ćaskanja).',
   },
 ];
 

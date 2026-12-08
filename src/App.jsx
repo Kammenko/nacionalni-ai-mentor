@@ -23,6 +23,8 @@ export default function App() {
   const [newCardId, setNewCardId] = useState(null);
   const [shareFocus, setShareFocus] = useState(false);
   const [modalCard, setModalCard] = useState(null);
+  const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [shareNote, setShareNote] = useState('');
   const [toast, setToast] = useState(null);
   const [demo, setDemo] = useState({ open: false, step: 0, auto: false });
   const [lastSession, setLastSession] = useState(null);
@@ -117,9 +119,7 @@ export default function App() {
   };
 
   const shareFromChat = () => {
-    setView('feed');
-    setShareFocus(true);
-    setTimeout(() => setShareFocus(false), 2400);
+    setShareModalOpen(true);
   };
 
   /* ---------- Feed actions ---------- */
@@ -189,7 +189,7 @@ export default function App() {
   const closeDemo = () => { clearDemoTimers(); setDemo({ open: false, step: 0, auto: false }); };
 
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') setModalCard(null); };
+    const onKey = (e) => { if (e.key === 'Escape') { setModalCard(null); setShareModalOpen(false); } };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
@@ -296,6 +296,51 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {shareModalOpen && (() => {
+        const s = lastSession || { subject: 'Matematika', grade, topic: 'Pitagorina teorema', tag: '@vodi-me', questions: 2 };
+        const submitShare = () => {
+          shareToFeed(shareNote);
+          setShareNote('');
+          setShareModalOpen(false);
+          setView('feed');
+        };
+        return (
+          <div className="modal-backdrop" onClick={() => setShareModalOpen(false)}>
+            <div className="modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+              <div className="modal-head">
+                <div>
+                  <div className="eyebrow">{t('Zajedničke objave')}</div>
+                  <h3>{t('Podeli svoju sesiju učenja')}</h3>
+                </div>
+                <button className="icon-btn" onClick={() => setShareModalOpen(false)} aria-label={t('Zatvori')}>✕</button>
+              </div>
+              <div className="share-summary">
+                <div className="share-ic">✎</div>
+                <div>
+                  <div className="share-h">{t('Aktivna sesija')}</div>
+                  <div className="share-meta">{t(`${s.subject} · ${s.grade} · ${s.topic}`)} · <span className="tag-inline sm">{t(s.tag)}</span></div>
+                </div>
+              </div>
+              <input
+                className="share-input"
+                autoFocus
+                value={shareNote}
+                onChange={(e) => setShareNote(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && submitShare()}
+                placeholder={t('Dodaj kratku belešku (npr. Kako sam uvežbao Pitagorinu teoremu...)')}
+              />
+              <div>
+                <span className="safe-badge">🛡️ {t('Lokalno u školi · Anonimno za vršnjake')}</span>
+              </div>
+              <div className="modal-actions">
+                <button className="btn-ghost" onClick={() => setShareModalOpen(false)}>{t('Otkaži')}</button>
+                <button className="btn-primary" onClick={submitShare}>{t('Podeli sa drugima ↗')}</button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {toast && <div className="toast" key={toast}>{t(toast)}</div>}
     </div>
