@@ -68,7 +68,7 @@ export default function FeedView({ ctx }) {
                   <p className="card-sum">{t(c.summary)}</p>
                   <div className="card-stats">⏱ {t(`${c.questions} ${c.questions === 1 ? 'pitanje' : 'pitanja'}`)} · 📚 {t(`${c.sources} ${c.sources === 1 ? 'izvor' : 'izvora'} (${c.sourceLabel})`)}</div>
                   <div className="card-actions">
-                    <button className="btn-primary sm" onClick={() => runSession(c.prompt)}>{t('▶ Pokreni sesiju')}</button>
+                    <button className="btn-primary sm" onClick={() => runSession(c)}>{t('▶ Pokreni sesiju')}</button>
                     <button className={`btn-ghost sm ${isOpen ? 'active-ghost' : ''}`} onClick={() => togglePrompt(c.id)}>
                       {isOpen ? t('👁 Sakrij prompt') : t('👁 Prikaži prompt')}
                     </button>

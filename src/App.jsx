@@ -94,10 +94,43 @@ export default function App() {
     }, delay);
   };
 
-  const runSession = (prompt) => {
+  const runSession = (promptOrCard) => {
     setView('mentor');
     newSession();
-    sendMessage(prompt);
+    if (typeof promptOrCard === 'string') {
+      sendMessage(promptOrCard);
+      return;
+    }
+    const card = promptOrCard;
+    if (card.grade) setGrade(card.grade);
+    if (card.subject) setSubject(card.subject);
+
+    let recreated = [];
+    if (card.savedMessages && card.savedMessages.length) {
+      recreated = card.savedMessages.map((m) => ({ ...m, id: uid() }));
+    } else {
+      const prompts = (card.sessionPrompts && card.sessionPrompts.length)
+        ? card.sessionPrompts
+        : [card.prompt];
+      for (const p of prompts) {
+        const reply = getMentorReply(p);
+        recreated.push({ id: uid(), role: 'user', text: p });
+        recreated.push({ id: uid(), role: 'mentor', ...reply });
+      }
+    }
+
+    setMessages(recreated);
+    const cites = [...new Set(recreated.flatMap((m) => m.cites || []))];
+    setLastSession({
+      subject: card.subject,
+      grade: card.grade,
+      topic: card.title,
+      tag: card.tags?.[0] || '@vodi-me',
+      questions: recreated.filter((m) => m.role === 'user').length,
+      sources: cites.length,
+      prompt: card.prompt,
+    });
+    showToast('▶ Sesija je učitana — možeš da nastaviš razgovor');
   };
 
   const insertTag = (tag) => {
@@ -140,6 +173,7 @@ export default function App() {
       questions: sessionQuestions.length, sources: Math.max(1, s.sources), sourceLabel: 'Zavod za udžbenike',
       prompt: s.prompt,
       sessionQuestions,
+      savedMessages: messages.length ? messages.map((m) => ({ ...m })) : null,
       lessons: TOPIC_LESSONS[topicKey] || [s.topic],
       focus: sessionQuestions[sessionQuestions.length - 1],
     };

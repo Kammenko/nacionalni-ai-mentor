@@ -166,12 +166,42 @@ const R = {
       { t: 'q', label: 'Potpitanje 1', text: 'Šta treba da uradiš sa **+5** da bi na levoj strani ostalo samo 3x?' },
       { t: 'q', label: 'Potpitanje 2', text: 'Kada dobiješ 3x = 15, kojom operacijom dolaziš do x?' },
     ],
+    '@detaljno': [
+      { t: 'p', text: '**Linearna jednačina sa jednom nepoznatom** je jednakost oblika **ax + b = 0** (gde je a ≠ 0), u kojoj se nepoznata x pojavljuje samo u prvom stepenu [3].' },
+      { t: 'p', text: 'Rešiti jednačinu znači pronaći vrednost nepoznate x za koju leva i desna strana postaju jednake. Pri tome koristimo **ekvivalentne transformacije** [3].' },
+    ],
+    '@primer': [
+      { t: 'p', text: 'Evo kako postavljamo jednačinu iz tekstualnog zadatka: *„Zbir tri uzastopna broja je 36. Koji su to brojevi?"* [3]' },
+      { t: 'steps', items: [
+        '**Označi nepoznatu:** neka je najmanji broj x, pa su sledeća dva x + 1 i x + 2.',
+        '**Postavi jednačinu:** x + (x + 1) + (x + 2) = 36  →  3x + 3 = 36.',
+        '**Reši:** 3x = 33  →  x = 11. Traženi brojevi su 11, 12 i 13.',
+      ] },
+      { t: 'tip', text: 'Provera: 11 + 12 + 13 = 36 ✓' },
+    ],
   },
   prizma: {
     default: [
       { t: 'p', text: 'Za prizmu koristimo dve formule [5]:' },
       { t: 'formula', text: 'P = 2B + M     V = B · H' },
       { t: 'p', text: '**B** je površina osnove, **M** površina omotača, a **H** visina prizme. Kod trostrane prizme osnova je trougao, pa B računamo kao površinu trougla.' },
+    ],
+    '@detaljno': [
+      { t: 'p', text: '**Prizma** je geometrijsko telo ograničeno dvema podudarnim paralelnim osnovama (mnogouglovima) i bočnim stranama (pravougaonicima kod prave prizme) koje čine **omotač** [5].' },
+      { t: 'list', items: [
+        '**B** – površina jedne osnove.',
+        '**M** – površina omotača (zbir površina svih bočnih strana).',
+        '**H** – visina prizme (rastojanje između osnova).',
+      ] },
+    ],
+    '@korak-po-korak': [
+      { t: 'p', text: 'Izračunajmo površinu i zapreminu prave trostrane prizme čija je osnova pravougli trougao (a = 3 cm, b = 4 cm, c = 5 cm), a visina H = 10 cm [5]:' },
+      { t: 'steps', items: [
+        '**Površina osnove:** B = (a · b) / 2 = (3 · 4) / 2 = 6 cm².',
+        '**Površina omotača:** M = (a + b + c) · H = 12 · 10 = 120 cm².',
+        '**Ukupna površina:** P = 2B + M = 12 + 120 = 132 cm² [5].',
+        '**Zapremina:** V = B · H = 6 · 10 = 60 cm³ [5].',
+      ] },
     ],
   },
   petlje: {
@@ -182,6 +212,18 @@ const R = {
         '**while** – ponavljamo dok je uslov ispunjen (npr. dok korisnik ne unese 0).',
       ] },
       { t: 'formula', text: 'for i in range(1, 11):\n    print(i)' },
+    ],
+    '@detaljno': [
+      { t: 'p', text: 'U algoritmima i programiranju, **petlja** (ciklus) služi da izbegnemo ručno ponavljanje istih naredbi [4].' },
+      { t: 'list', items: [
+        'Biraj **for** kada unapred znaš broj ponavljanja (npr. 10 koraka ili prolazak kroz listu).',
+        'Biraj **while** kada ponavljanje zavisi od uslova koji se menja tokom rada programa.',
+      ] },
+    ],
+    '@primer': [
+      { t: 'p', text: 'Evo primera **for** petlje koja ispisuje brojeve od 1 do 10 [4]:' },
+      { t: 'formula', text: 'for i in range(1, 11):\n    print(i)' },
+      { t: 'tip', text: 'Pazi: range(1, 11) ide od 1 zaključno sa 10 (gornja granica 11 se ne uključuje).' },
     ],
   },
   opste: {
@@ -234,6 +276,11 @@ export const INITIAL_FEED = [
       'Kako da nađem nepoznatu hipotenuzu u pravouglom trouglu?',
       'Kako se Pitagorina teorema primenjuje na zadatak sa merdevinama?',
     ],
+    sessionPrompts: [
+      'Šta je Pitagorina teorema i za koji trougao važi?',
+      '@vodi-me Kako da nađem nepoznatu hipotenuzu u pravouglom trouglu?',
+      '@primer Kako se Pitagorina teorema primenjuje na zadatak sa merdevinama?',
+    ],
     lessons: ['Pravougli trougao (katete i hipotenuza)', 'Pitagorina teorema (c² = a² + b²)', 'Računanje nepoznate stranice', 'Primena u zadacima iz svakodnevnog života'],
     focus: 'Kako da prepoznam šta je hipotenuza, a šta kateta i kako da izračunam nepoznatu stranicu.',
   },
@@ -247,6 +294,11 @@ export const INITIAL_FEED = [
       'Šta je linearna jednačina?',
       'Kako se rešava jednačina?',
       'Kako da postavim jednačinu iz tekstualnog zadatka?',
+    ],
+    sessionPrompts: [
+      '@detaljno Šta je linearna jednačina?',
+      '@korak-po-korak Kako se rešava jednačina?',
+      '@primer Kako da postavim jednačinu iz tekstualnog zadatka?',
     ],
     lessons: ['Linearna jednačina sa jednom nepoznatom', 'Ekvivalentne transformacije jednačina', 'Postupak rešavanja linearne jednačine', 'Tekstualni zadaci i jednačine'],
     focus: 'Kako da postavim jednačinu iz tekstualnog zadatka.',
@@ -262,6 +314,11 @@ export const INITIAL_FEED = [
       'Koja je razlika između petlji for i while?',
       'Kako da napišem petlju koja broji od 1 do 10?',
     ],
+    sessionPrompts: [
+      '@detaljno Šta je petlja u algoritmima i kada se koristi?',
+      'Koja je razlika između petlji for i while?',
+      '@primer Kako da napišem petlju koja broji od 1 do 10?',
+    ],
     lessons: ['Pojam algoritma i ponavljanja', 'Petlja for (poznat broj ponavljanja)', 'Petlja while (ponavljanje dok važi uslov)', 'Primeri brojanja i provere uslova'],
     focus: 'Kada treba da izaberem for, a kada while petlju u zadatku.',
   },
@@ -274,6 +331,11 @@ export const INITIAL_FEED = [
     sessionQuestions: [
       'Od kojih delova se sastoji prizma?',
       'Kako se računa površina osnove i omotača trostrane prizme?',
+      'Kako da povežem formule za površinu i zapreminu prizme u zadatku?',
+    ],
+    sessionPrompts: [
+      '@detaljno Od kojih delova se sastoji prizma?',
+      '@korak-po-korak Kako se računa površina osnove i omotača trostrane prizme?',
       'Kako da povežem formule za površinu i zapreminu prizme u zadatku?',
     ],
     lessons: ['Elementi prizme (osnova, omotač, visina)', 'Površina prizme (P = 2B + M)', 'Zapremina prizme (V = B · H)', 'Zadaci sa trostranom prizmom'],
